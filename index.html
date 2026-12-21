@@ -1,13 +1,27 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>NorthStar Expense Audit</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/browser@1.14.0/build/stlite.css">
+    <style>
+      #startup, #javascript-required {
+        max-width: 40rem;
+        margin: 4rem auto;
+        padding: 0 1.25rem;
+        font-family: system-ui, sans-serif;
+      }
+    </style>
   </head>
   <body>
-    <main id="app"><p role="status">Loading NorthStar Expense Audit…</p></main>
-    <script type="module" src="./start.mjs"></script>
+    <section id="startup" hidden>
+      <h1>NorthStar Expense Audit</h1>
+      <p id="startup-status" role="status">Starting the dashboard in your browser...</p>
+      <button id="retry" type="button" hidden>Reload dashboard</button>
+    </section>
+    <noscript><p id="javascript-required">Enable JavaScript to open NorthStar Expense Audit.</p></noscript>
+    <main id="app"></main>
+    <script type="module" src="./start.mjs?v=northstar-2"></script>
   </body>
 </html>
