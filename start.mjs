@@ -10,7 +10,7 @@ mount(
   {
     entrypoint,
     files,
-    requirements: ["pandas", "PyYAML"],
+    requirements: ["pandas", "PyYAML", "Jinja2"],
     streamlitConfig: { "browser.gatherUsageStats": false, "client.toolbarMode": "viewer" },
   },
   document.getElementById("app"),
