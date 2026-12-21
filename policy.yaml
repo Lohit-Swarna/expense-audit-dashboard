@@ -1,0 +1,51 @@
+rules:
+  - id: R1
+    name: Duplicate claim
+    severity: High
+    reason: An earlier claim has the same employee ID, expense date, merchant, and amount.
+    match_fields:
+      - employee_id
+      - expense_date
+      - merchant
+      - amount_inr
+    flag_first: false
+
+  - id: R2
+    name: Over the limit
+    severity: Medium
+    reason: The claim amount exceeds the per-claim limit for its category.
+    amount_field: amount_inr
+    category_field: category
+    operator: greater_than
+    limits_inr:
+      Meals: 2000
+      Taxi: 3000
+      Mobile: 1500
+
+  - id: R3
+    name: Weekend expense
+    severity: Low
+    reason: The expense date falls on a Saturday or Sunday.
+    date_field: expense_date
+    weekdays:
+      - Saturday
+      - Sunday
+
+  - id: R4
+    name: Missing receipt
+    severity: Medium
+    reason: No receipt is attached and the claim amount exceeds the receipt threshold.
+    receipt_field: receipt_attached
+    missing_receipt_value: "N"
+    amount_field: amount_inr
+    operator: greater_than
+    threshold_inr: 500
+
+  - id: R5
+    name: Late submission
+    severity: Low
+    reason: The claim was submitted more than 30 days after the expense date.
+    start_date_field: expense_date
+    end_date_field: submitted_date
+    operator: greater_than
+    threshold_days: 30
